@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilawah+ — Unduh APK</title>
+<meta name="description" content="Aplikasi Al-Qur'an dengan warna tajwid, jadwal sholat, dzikir, dan permainan belajar. Gratis, tanpa iklan, bisa dipakai offline.">
+<link rel="icon" href="ikon.png">
+<style>
+  :root {
+    --biru: #0d6cd7; --biru-tua: #0261cd; --kertas: #f7fbff; --kartu: #ffffff;
+    --tepi: #0b0f1a; --teks: #0b0f1a; --pudar: #4a5568; --emas: #9a5b00; --emas-muda: #fff2d8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --kertas: #0b1220; --kartu: #131c2e; --tepi: #000; --teks: #eef4ff; --pudar: #a9b6cc; --emas-muda: #3a2a0a; --emas: #ffc23d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--kertas); color: var(--teks); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 16px 48px; }
+  .kepala { display: flex; align-items: center; gap: 16px; }
+  .kepala img { width: 84px; height: 84px; border-radius: 20px; border: 2px solid var(--tepi); box-shadow: 0 4px 0 var(--tepi); }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.5px; }
+  .sub { margin: 4px 0 0; color: var(--pudar); }
+  .kartu { background: var(--kartu); border: 2px solid var(--tepi); border-radius: 16px; box-shadow: 0 4px 0 var(--tepi); padding: 18px; margin-top: 20px; }
+  .tombol { display: block; text-align: center; background: var(--biru); color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px; border: 2px solid var(--tepi); border-radius: 14px; box-shadow: 0 4px 0 var(--tepi); }
+  .tombol:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tepi); }
+  .tombol[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  .ket { color: var(--pudar); font-size: 14px; margin: 10px 0 0; text-align: center; }
+  h2 { font-size: 18px; margin: 0 0 8px; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li + li { margin-top: 6px; }
+  .catatan { background: var(--emas-muda); color: var(--teks); border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-size: 14px; }
+  footer { color: var(--pudar); font-size: 13px; margin-top: 28px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kepala">
+    <img src="ikon.png" alt="">
+    <div>
+      <h1>Tilawah+</h1>
+      <p class="sub">Al-Qur'an bertajwid, jadwal sholat, dzikir, dan belajar sambil bermain.</p>
+    </div>
+  </div>
+
+  <div class="kartu">
+    <a id="unduh" class="tombol" href="#" aria-disabled="true">Memuat versi terbaru…</a>
+    <p id="info" class="ket">Untuk HP Android. Gratis, tanpa iklan, bisa dipakai tanpa internet.</p>
+    <div id="catatan" class="catatan" hidden></div>
+  </div>
+
+  <div class="kartu">
+    <h2>Cara memasang</h2>
+    <ol>
+      <li>Ketuk <b>Unduh</b> di atas, tunggu sampai selesai.</li>
+      <li>Buka berkas APK dari notifikasi atau folder <b>Download</b>.</li>
+      <li>Bila muncul peringatan, izinkan <b>“Instal aplikasi tidak dikenal”</b> untuk browser yang dipakai.</li>
+      <li>Bila Play Protect bertanya, pilih <b>“Tetap instal”</b>. Aplikasi ini tidak dari Play Store, jadi peringatan itu wajar.</li>
+    </ol>
+  </div>
+
+  <div class="kartu">
+    <h2>Memperbarui</h2>
+    <p style="margin:0">Aplikasi akan memberi tahu bila ada versi baru. Unduh dan pasang APK baru di atas aplikasi lama: <b>progres, bookmark, dan pengaturan tetap ada</b>. Jangan hapus aplikasi lama lebih dulu, karena progres ikut terhapus.</p>
+  </div>
+
+  <footer>Teks Al-Qur'an dari Tanzil, terjemahan Kemenag RI, font Amiri Quran (SIL OFL).<br>Rincian sumber dan lisensi ada di aplikasi: Pengaturan → Tentang.</footer>
+</main>
+<script>
+  // versi.json di folder yang sama: { versi, url, catatan, tanggal, ukuran }
+  fetch("versi.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (v) {
+      var a = document.getElementById("unduh");
+      a.href = v.url;
+      a.textContent = "Unduh APK v" + v.versi;
+      a.removeAttribute("aria-disabled");
+      var info = "Untuk HP Android 7 ke atas";
+      if (v.ukuran) info += " · " + v.ukuran;
+      if (v.tanggal) info += " · " + new Date(v.tanggal).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      document.getElementById("info").textContent = info;
+      if (v.catatan) {
+        var c = document.getElementById("catatan");
+        c.textContent = "Yang baru: " + v.catatan;
+        c.hidden = false;
+      }
+    })
+    .catch(function () {
+      document.getElementById("unduh").textContent = "Belum ada APK yang dirilis";
+    });
+</script>
+</body>
+</html>
