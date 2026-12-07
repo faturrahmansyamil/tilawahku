@@ -1,9 +1,17 @@
 {
   "pengumuman": [
     {
+      "id": "2026-12-07-rilis-0-1-1",
+      "judul": "Tilawahku 0.1.1 sudah rilis!",
+      "pesan": "Yang baru: Kalender Hijriah & Masehi lengkap dengan hari besar Islam dan jadwal puasa sunnah (buka dari Beranda > Kalender Hijriah). Tanggal Hijriah kini mengikuti kalender Indonesia, tampilan Beranda lebih rapi, dan langit di kartu sholat berubah sesuai waktu. Pasang di atas aplikasi lama, progres tetap aman. Sudah memakai 0.1.1? Tutup saja pengumuman ini.",
+      "tautan": "https://tilawah.syamxuanify.biz.id/",
+      "teksTautan": "Unduh versi 0.1.1",
+      "sampai": "2026-12-31"
+    },
+    {
       "id": "2026-12-07-selamat-datang",
       "judul": "Assalamu'alaikum, selamat datang di Tilawahku!",
-      "pesan": "Terima kasih sudah memasang Tilawahku versi 0.1.0. Semoga membantu tilawah, sholat tepat waktu, dan belajar setiap hari. Ada kritik, saran, atau menemukan bug? Kirim lewat Profil > Pengaturan > Kritik & saran.",
+      "pesan": "Terima kasih sudah memasang Tilawahku. Semoga membantu tilawah, sholat tepat waktu, dan belajar setiap hari. Ada kritik, saran, atau menemukan bug? Kirim lewat Profil > Pengaturan > Kritik & saran.",
       "sampai": "2026-12-31"
     }
   ]
