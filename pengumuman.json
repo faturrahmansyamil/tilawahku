@@ -1,3 +1,10 @@
 {
-  "pengumuman": []
+  "pengumuman": [
+    {
+      "id": "2026-12-07-selamat-datang",
+      "judul": "Assalamu'alaikum, selamat datang di Tilawahku!",
+      "pesan": "Terima kasih sudah memasang Tilawahku versi 0.1.0. Semoga membantu tilawah, sholat tepat waktu, dan belajar setiap hari. Ada kritik, saran, atau menemukan bug? Kirim lewat Profil > Pengaturan > Kritik & saran.",
+      "sampai": "2026-12-31"
+    }
+  ]
 }
